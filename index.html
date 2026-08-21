@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discount Hunter — охотник за скидками</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="title-row">
+        <h1>DISCOUNT<span>HUNTER</span></h1>
+        <span class="badge">live product data</span>
+      </div>
+      <p class="subtitle">Сравнивает цену на товар сразу в нескольких магазинах и находит самую низкую</p>
+    </header>
+
+    <div class="controls">
+      <input type="text" id="search-input" placeholder="Поиск товара… например: shirt, watch, bag">
+      <select id="category-select">
+        <option value="">Все категории</option>
+      </select>
+      <select id="sort-select">
+        <option value="price-asc">Сначала дешевле</option>
+        <option value="price-desc">Сначала дороже</option>
+      </select>
+    </div>
+
+    <div id="status" class="status">Загружаю каталог…</div>
+
+    <div id="grid" class="grid"></div>
+
+    <p class="disclaimer">
+      Цены по магазинам ниже — демонстрационное сравнение на основе одного открытого каталога товаров (реальные названия и цены есть, разбивка «по магазинам» — симуляция для показа механики поиска лучшей цены). Как подключить настоящее сравнение по реальным маркетплейсам — см. README проекта.
+    </p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
