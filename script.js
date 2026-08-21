@@ -1,5 +1,5 @@
 // --- Discount Hunter ---
-const API_URL = 'http://localhost:3000/api/search';
+const API_URL = '/api/search';
 
 const gridEl = document.getElementById('grid');
 const statusEl = document.getElementById('status');
