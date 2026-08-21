@@ -39,13 +39,12 @@ async function loadProducts(query = 'iphone') {
     statusEl.textContent = `Найдено товаров: ${products.length}`;
     render();
   } catch (err) {
-    statusEl.textContent = 'Не удалось загрузить каталог. Проверьте, запущен ли Node.js сервер. (' + err.message + ')';
+    statusEl.textContent = 'Не удалось загрузить каталог. Проверьте подключение к интернету или API. (' + err.message + ')';
     console.error(err);
   }
 }
 
 function populateCategories(list) {
-  // Сохраняем дефолтный пункт и обновляем список
   categorySelect.innerHTML = '<option value="">Все категории</option>';
   const categories = [...new Set(list.map(p => p.category))];
   categories.forEach(cat => {
@@ -89,7 +88,12 @@ function render() {
     const card = document.createElement('div');
     card.className = 'product-card';
     card.innerHTML = `
-      <div class="product-img"><img src="${p.image}" alt="" loading="lazy"></div>       <div class="product-title"></div>       <div class="best-price-row">         <span class="best-price">$${best.price}</span>
+      <div class="product-img">
+        <img src="${p.image}" alt="" loading="lazy">
+      </div>
+      <div class="product-title"></div>
+      <div class="best-price-row">
+        <span class="best-price">$${best.price}</span>
         <span class="best-store">${best.store}</span>
       </div>
       <div class="store-list">
@@ -106,7 +110,6 @@ function render() {
   });
 }
 
-// Живой поиск с задержкой (debounce), чтобы не спамить запросами при каждом вводе буквы
 searchInput.addEventListener('input', (e) => {
   clearTimeout(searchTimeout);
   const val = e.target.value.trim();
@@ -122,5 +125,4 @@ searchInput.addEventListener('input', (e) => {
 categorySelect.addEventListener('change', render);
 sortSelect.addEventListener('change', render);
 
-// Первичная загрузка
 loadProducts('iphone');
